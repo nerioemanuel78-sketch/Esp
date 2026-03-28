@@ -1,0 +1,27 @@
+-- Global ESP System for Custom Environments
+local Players = game:GetService("Players")
+
+local function applyESP(character)
+    if not character:FindFirstChild("ESPHighlight") then
+        local highlight = Instance.new("Highlight")
+        highlight.Name = "ESPHighlight"
+        highlight.Adornee = character
+        highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+        highlight.FillColor = Color3.fromRGB(255, 0, 0)
+        highlight.FillTransparency = 0.5
+        highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+        highlight.Parent = character
+    end
+end
+
+-- Monitor existing and new players
+for _, player in pairs(Players:GetPlayers()) do
+    if player ~= Players.LocalPlayer and player.Character then
+        applyESP(player.Character)
+    end
+    player.CharacterAdded:Connect(applyESP)
+end
+
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(applyESP)
+end)
